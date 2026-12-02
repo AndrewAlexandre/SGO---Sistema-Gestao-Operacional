@@ -1,0 +1,26 @@
+# Android Studio
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+**/build/
+
+# Configurações locais do computador
+local.properties
+
+# Arquivos gerados pelo Android
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Chaves privadas de assinatura
+*.jks
+*.keystore
+
+# Logs e arquivos temporários
+*.log
+.DS_Store
+Thumbs.db

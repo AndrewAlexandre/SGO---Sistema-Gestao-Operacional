@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F4F6F9">
+
+    <!-- CABEÇALHO -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#17365D"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SGO"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="  |  Separação de Pedido"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- IDENTIFICAÇÃO DO PEDIDO -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_margin="10dp"
+        android:padding="12dp"
+        android:background="#FFFFFF">
+
+        <TextView
+            android:id="@+id/txtPedido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pedido: 0248"
+            android:textColor="#17365D"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Status: Pendente"
+            android:textColor="#26734D"
+            android:textSize="14sp"
+            android:paddingTop="3dp" />
+    </LinearLayout>
+
+    <!-- IDENTIFICAÇÃO DO PRODUTO -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="IDENTIFICAÇÃO DO PRODUTO"
+        android:textColor="#17365D"
+        android:textStyle="bold"
+        android:textSize="14sp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:paddingBottom="5dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp">
+
+        <EditText
+            android:id="@+id/campoCodigo"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:hint="Leia ou digite o código de barras"
+            android:inputType="number"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:backgroundTint="#17365D" />
+
+        <Button
+            android:id="@+id/btnConferir"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="Identificar"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#17365D"
+            android:layout_marginStart="6dp" />
+    </LinearLayout>
+
+    <!-- PRODUTO IDENTIFICADO: SEM ENDEREÇO -->
+    <LinearLayout
+        android:id="@+id/painelProduto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="8dp"
+        android:padding="12dp"
+        android:background="#E8F1FA">
+
+        <TextView
+            android:id="@+id/txtProdutoDescricao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Descrição do produto"
+            android:textColor="#17365D"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtProdutoCodigo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Código: 789100000012"
+            android:textColor="#666666"
+            android:textSize="13sp"
+            android:paddingTop="2dp" />
+
+        <TextView
+            android:id="@+id/txtResumoAtual"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Solicitada: 10 | Já separada: 0 | Já faltante: 0"
+            android:textColor="#17365D"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:paddingTop="7dp" />
+    </LinearLayout>
+
+    <!-- QUANTIDADES -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="INFORME AS QUANTIDADES TOTAIS"
+        android:textColor="#17365D"
+        android:textStyle="bold"
+        android:textSize="14sp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:paddingBottom="5dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginEnd="5dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Separada"
+                android:textColor="#26734D"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/campoQuantidadeSeparada"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="0"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textSize="18sp"
+                android:paddingStart="12dp"
+                android:backgroundTint="#26734D" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="5dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Faltante"
+                android:textColor="#B45B35"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/campoQuantidadeFaltante"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="0"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textSize="18sp"
+                android:paddingStart="12dp"
+                android:backgroundTint="#B45B35" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- REGISTRO -->
+    <Button
+        android:id="@+id/btnRegistrar"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="8dp"
+        android:text="Registrar Quantidades"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#26734D" />
+
+    <!-- MENSAGEM -->
+    <TextView
+        android:id="@+id/txtResultado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Aguardando identificação do produto."
+        android:textColor="#666666"
+        android:textSize="13sp"
+        android:padding="8dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp" />
+
+    <!-- LISTA DE ITENS -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Itens do pedido"
+        android:textColor="#17365D"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:paddingStart="12dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp" />
+
+    <ListView
+        android:id="@+id/listaItens"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:divider="#D9DEE7"
+        android:dividerHeight="6dp"
+        android:background="#F4F6F9"
+        android:clipToPadding="false" />
+
+    <!-- FINALIZAÇÃO -->
+    <Button
+        android:id="@+id/btnFinalizar"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_margin="10dp"
+        android:text="Finalizar Pedido"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#17365D" />
+
+</LinearLayout>
