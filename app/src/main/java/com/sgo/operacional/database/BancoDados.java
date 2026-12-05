@@ -9,8 +9,16 @@ public class BancoDados extends SQLiteOpenHelper {
     private static final String NOME_BANCO = "sgo.db";
     private static final int VERSAO = 2;
 
+    // Construtor utilizado normalmente pelo aplicativo.
+    // Continua utilizando o banco oficial sgo.db.
     public BancoDados(Context context) {
-        super(context, NOME_BANCO, null, VERSAO);
+        this(context, NOME_BANCO);
+    }
+
+    // Construtor que permite escolher outro banco.
+    // Será utilizado pelos testes de integração.
+    public BancoDados(Context context, String nomeBanco) {
+        super(context, nomeBanco, null, VERSAO);
     }
 
     @Override
@@ -71,7 +79,6 @@ public class BancoDados extends SQLiteOpenHelper {
     private void inserirDadosIniciais(SQLiteDatabase db) {
 
         // 10 pedidos
-
         db.execSQL("INSERT INTO Pedido (codigo_pedido, status) VALUES ('0248', 'pendente')");
         db.execSQL("INSERT INTO Pedido (codigo_pedido, status) VALUES ('0249', 'pendente')");
         db.execSQL("INSERT INTO Pedido (codigo_pedido, status) VALUES ('0250', 'pendente')");
@@ -84,7 +91,6 @@ public class BancoDados extends SQLiteOpenHelper {
         db.execSQL("INSERT INTO Pedido (codigo_pedido, status) VALUES ('0257', 'pendente')");
 
         // 30 produtos
-
         db.execSQL("INSERT INTO Produto (codigo_barras, descricao) VALUES ('789100000012', 'Parafuso sextavado 8mm')");
         db.execSQL("INSERT INTO Produto (codigo_barras, descricao) VALUES ('789100000013', 'Porca 8mm')");
         db.execSQL("INSERT INTO Produto (codigo_barras, descricao) VALUES ('789100000014', 'Arruela 8mm')");
@@ -117,7 +123,6 @@ public class BancoDados extends SQLiteOpenHelper {
         db.execSQL("INSERT INTO Produto (codigo_barras, descricao) VALUES ('789100000041', 'Luva de proteção pigmentada')");
 
         // Itens dos pedidos
-
         db.execSQL("INSERT INTO ItemPedido (id_pedido, id_produto, quantidade_solicitada) VALUES (1, 1, 10)");
         db.execSQL("INSERT INTO ItemPedido (id_pedido, id_produto, quantidade_solicitada) VALUES (1, 2, 5)");
 
@@ -203,4 +208,3 @@ public class BancoDados extends SQLiteOpenHelper {
         }
     }
 }
-
